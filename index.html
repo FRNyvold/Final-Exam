@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Livingdex</title>
+</head>
+
+<body>
+  <header class="header">
+    <nav class="navbar" aria-label="Main navigation">
+      <span class="navbar__heading">Lumiose Livingdex</span>
+      <ul class="navbar__menu">
+        <li class="navbar__item">
+          <a href="index.html" class="navbar__link">Livingdex Checklist</a>
+        </li>
+        <li class="navbar__item">
+          <a href="map.html" class="navbar__link">Map</a>
+        </li>
+        <li class="navbar__item">
+          <a href="pokedex.html" class="navbar__link">Pokedex</a>
+        </li>
+        <li class="navbar__item">
+          <a href="about.html" class="navbar__link">About</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- MAIN CONTENT -->
+     <div class="main__content">
+      <div class="checklist">
+        <div class="checklist__heading">
+          <div class="checklist__title">
+            <h4 class="title">Checklist</h4>
+          </div>
+
+          <div class="checklist__actions">
+            <div class="action">
+              <form class="display">
+                <label for="shiny">Shiny</label>
+                <input type="checkbox" id="shiny" name="shiny" value="shiny">
+              </form>
+            </div>
+
+            <div class="action">
+              <label for="sort">SORT BY DEX</label>
+              <select name="sort" id="sort" class="actions__sort">
+                <option value="lumidex">Lumiose pokedex</option>
+                <option value="natdex">National pokedex</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist__grid"></div>
+      </div>
+     </div>
+  </main>
+
+  <footer>
+  </footer>
+</body>
+</html>
