@@ -1,3 +1,14 @@
+@font-face {
+  font-family: "Cabin";
+  src: url("../assets/fonts/Cabin-Variable.ttf");
+}
+
+@font-face {
+  font-family: "RobotoCondensed";
+  src: url("../assets/fonts/RobotoCondensed-Variable.ttf");
+}
+
+
 :root{
   /* Primary Color Palette */
   --color-primary-1: #738e94;
@@ -17,15 +28,18 @@
   --color-text-inverse: #0B1332; 
 
   /* Typography */
-  --font-primary: ;
+  --font-primary: "Cabin";
+  --font-secondary: "RobotoCondensed";
 
   /* Font Sizes */
+  --font-size-xs: 0.5rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-md: 1.25rem;
   --font-size-lg: 1.5rem;
   --font-size-xl: 2rem;
-  --font-size-2xl: 3rem;
+  --font-size-2xl: 2.5rem;
+  --font-size-3xl: 3rem;
 
   --line-height-base: 1.5;
 
