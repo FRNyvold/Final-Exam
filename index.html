@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/styles.css">
   <title>Livingdex</title>
 </head>
 
@@ -37,8 +40,18 @@
           </div>
 
           <div class="checklist__actions">
+            
             <div class="action">
-              <form class="display">
+              <label for="display">DISPLAY</label>
+              <select name="display" id="display" class="actions__display">
+                <option value="all">All</option>
+                <option value="obtained">Registered only</option>
+                <option value="notObtained">Not in dex</option>
+              </select>
+            </div>
+            
+            <div class="action">
+              <form class="actions__shiny">
                 <label for="shiny">Shiny</label>
                 <input type="checkbox" id="shiny" name="shiny" value="shiny">
               </form>
@@ -54,12 +67,18 @@
           </div>
         </div>
 
-        <div class="checklist__grid"></div>
+        <div class="checklist__grid">
+          <ul class="checklist__list"></ul>
+        </div>
       </div>
      </div>
   </main>
 
   <footer>
   </footer>
+
+  <script src="./data/pokedex.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
