@@ -1,10 +1,10 @@
 :root{
   /* Primary Color Palette */
-  --color-primary-1: #0B1332;
-  --color-primary-2: #080A21;
-  --color-secondary: #040611;
-  --color-tertriary: #BDC9EF;
-  --color-accent: #D1345B;
+  --color-primary-1: #738e94;
+  --color-primary-2: #527178;
+  --color-primary-3: #9dc3cc;
+  --color-primary-4: #edfcff;
+  --color-accent: #37e6e6;
 
   /* Color Hover */
   --color-hover-1: #BDC9EF;
@@ -12,8 +12,8 @@
 
 
   /* Text Colors */
-  --color-text-primary: #BDC9EF;
-  --color-text-secondary: #ACECE5;
+  --color-text-primary: #192224;
+  --color-text-secondary: #edfcff;
   --color-text-inverse: #0B1332; 
 
   /* Typography */
