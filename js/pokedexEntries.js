@@ -2,10 +2,10 @@ const dexSearchInput = document.querySelector(".searchbar");
 const dexFilter = document.querySelector(".type__filter");
 const dexSortBy = document.querySelector(".pokedex__sort");
 const dexCards = document.querySelector(".pokedex__cards");
-const dexEntries = pokedexStore.getPokedexDetails();
 
 const renderPokedex = () => {
-  dexCards.textContent = "";
+  const dexEntries = pokedexStore.getPokedexDetails();
+  // dexCards.textContent = "";
 
   dexEntries.forEach((entry) => {
     const dexEntryItem = document.createElement("li");
@@ -56,43 +56,44 @@ const renderPokedex = () => {
       renderPokedex();
     })
   })
-  
 };
 
-const pokedexSortandFilter = () => {
-  let filteredPokedex = [...dexEntries];
+renderPokedex();
+
+// const pokedexSortandFilter = () => {
+//   let filteredPokedex = [...dexEntries];
 
 
-  if (dexFilter.value !== "All") {
-    filteredPokedex = filteredPokedex.filter((entry) => entry.pokemon.type === dexFilter.value);
-  }
+//   if (dexFilter.value !== "All") {
+//     filteredPokedex = filteredPokedex.filter((entry) => entry.pokemon.type === dexFilter.value);
+//   }
 
 
-  switch (dexSortBy.value) {
-    case "name-a-z":
-      filteredPokedex.sort((a, b) => a.name.localeCompare(b.name));
-      break;
-    case "name-z-a":
-      filteredPokedex.sort((a, b) => b.entry.pokemon.name.localeCompare(a.entry.pokemon.name));
-      break;
-    case "lumiose-dex":
-      filteredPokedex.sort((a, b) => a.entry.pokemon.lumidexNr.localeCompare(b.entry.pokemon.lumidexNr))
-      break;
-    case "national-dex":
-      filteredPokedex.sort((a, b) => a.entry.pokemon.natdexNr.localeCompare(b.entry.pokemon.natdexNr))
-      break;
-    default:
-      break;
-  }
+//   switch (dexSortBy.value) {
+//     case "name-a-z":
+//       filteredPokedex.sort((a, b) => a.name.localeCompare(b.name));
+//       break;
+//     case "name-z-a":
+//       filteredPokedex.sort((a, b) => b.entry.pokemon.name.localeCompare(a.entry.pokemon.name));
+//       break;
+//     case "lumiose-dex":
+//       filteredPokedex.sort((a, b) => a.entry.pokemon.lumidexNr.localeCompare(b.entry.pokemon.lumidexNr))
+//       break;
+//     case "national-dex":
+//       filteredPokedex.sort((a, b) => a.entry.pokemon.natdexNr.localeCompare(b.entry.pokemon.natdexNr))
+//       break;
+//     default:
+//       break;
+//   }
 
-  return filteredPokedex;
-}
+//   return filteredPokedex;
+// }
 
-const updatePokedex = () => {
-  renderPokedex(pokedexSortandFilter());
-}
+// const updatePokedex = () => {
+//   renderPokedex(pokedexSortandFilter());
+// }
 
-dexFilter.addEventListener("change", updatePokedex);
-dexSortBy.addEventListener("change", updatePokedex);
+// dexFilter.addEventListener("change", updatePokedex);
+// dexSortBy.addEventListener("change", updatePokedex);
 
-updatePokedex();
+// updatePokedex();

@@ -1,5 +1,6 @@
 // RENDER CHECKLIST
 
+const displayShiny = document.querySelector(".actions__shiny")
 const shinyCheck = document.querySelector("#shiny");
 const sortBy = document.querySelector(".actions__sort");
 const displayOpt = document.querySelector(".actions__display");
@@ -45,13 +46,18 @@ const renderChecklist = (pokedex) => {
 
     boxContent.addEventListener("click", () => {
       pokedexStore.addToPokedex(pokemon.id);
-      boxImage.classList.remove("box__image");
-      boxImage.classList.add("box__image--active");
+      boxImage.classList.toggle("box__image");
+      boxImage.classList.toggle("box__image--active");
       renderPokedex();
     })
-
   });
 }
+
+// checkList.addEventListener("click", function(event) {
+//   if (event.target.tagName === "li" ) {
+//     event.target.classList.toggle("checked");
+//   }
+// });
 
 // FILTER, DISPLAY, SORT
 
