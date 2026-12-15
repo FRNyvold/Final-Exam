@@ -30,7 +30,6 @@ const renderChecklist = (pokedex) => {
       boxImage.src = pokemon.imgUrl;
     };
     boxImage.alt = pokemon.name;
-
     boxName.textContent = pokemon.name;
 
     if (sortBy.value !== "lumidex") {
@@ -43,6 +42,11 @@ const renderChecklist = (pokedex) => {
     li.append(boxContent);
     boxContent.append(boxImage, boxTitle);
     boxTitle.append(boxName, boxNr);
+
+    boxContent.addEventListener("click", () =>{
+      pokedexStore.addToPokedex(pokemon.id);
+      renderPokedex();
+    })
   });
 }
 
@@ -72,3 +76,11 @@ displayOpt.addEventListener("change", updateChecklist);
 sortBy.addEventListener("change", updateChecklist);
 
 updateChecklist();
+
+// CHECKLIST ADD
+
+// const checkBox = document.querySelectorAll(".box__image")
+
+// checkBox.addEventListener("click", () => {
+//  document.querySelector(".box__image").style.filter = 'none';
+// })

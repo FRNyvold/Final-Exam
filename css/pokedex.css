@@ -1,0 +1,100 @@
+.pokedex{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pokedex__heading{
+  padding: var(--spacing-md);
+}
+
+.pokedex__title{
+  font-size: var(--font-size-2xl);
+}
+
+.pokedex__actions{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding-bottom: var(--spacing-md);
+}
+
+.searchbar{
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 2px solid var(--color-primary-2);
+  border-radius: var(--radius-md);
+}
+
+.pokedex__grid{
+  width: 100%;
+  height: auto;
+}
+
+.pokedex__cards{
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.pokedex__card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-1);
+}
+
+.pokedex__card-content{
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-sm);
+}
+
+.pokedex__info{
+  width: 100%;
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.pokedex__name, .pokedex__number, .pokedex__image{
+  width: 100%;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-3);
+  text-align: center;
+}
+
+.pokedex__image{
+  height: 250px;
+}
+
+.pokedex__type{
+  width: 100%;
+  padding-top: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.type__title, .name__text{
+  font-weight: 600;
+}
+
+.type__icons{
+  width: 100%;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-3);
+}

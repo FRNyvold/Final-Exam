@@ -3,9 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/navbar.css">
+  <link rel="stylesheet" href="./css/pokedex.css">
   <title>Pokedex</title>
 </head>
+
 <body>
-  
+   <header class="header">
+    <nav class="navbar" aria-label="Main navigation">
+      <span class="navbar__heading">Lumiose Livingdex</span>
+      <ul class="navbar__menu">
+        <li class="navbar__item">
+          <a href="index.html" class="navbar__link">Livingdex Checklist</a>
+        </li>
+        <li class="navbar__item">
+          <a href="map.html" class="navbar__link">Map</a>
+        </li>
+        <li class="navbar__item">
+          <a href="pokedex.html" class="navbar__link">Pokedex</a>
+        </li>
+        <li class="navbar__item">
+          <a href="about.html" class="navbar__link">About</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="main__content">
+      <div class="pokedex">
+        <div class="pokedex__heading">
+          <h4 class="pokedex__title">Pokédex</h4>
+        </div>
+
+        <div class="pokedex__actions">
+          <div class="action">
+            <input type="search" class="searchbar" placeholder="Search">
+          </div>
+
+          <div class="action">
+            <label for="filter">Filter by type</label>
+            <select name="filter" id="filter" class="type__filter">
+              <option value="All">All</option>
+              <option value="Bug">Bug</option>
+              <option value="Dark">Dark</option>
+              <option value="Dragon">Dragon</option>
+              <option value="Electric">Electric</option>
+              <option value="Fire">Fire</option>
+              <option value="Fairy">Fairy</option>
+              <option value="Fighting">Fighting</option>
+              <option value="Flying">Flying</option>
+              <option value="Ghost">Ghost</option>
+              <option value="Grass">Grass</option>
+              <option value="Ground">Ground</option>
+              <option value="Ice">Ice</option>
+              <option value="Normal">Normal</option>
+              <option value="Poison">Poison</option>
+              <option value="Psychic">Psychic</option>
+              <option value="Rock">Rock</option>
+              <option value="Steel">Steel</option>
+              <option value="Water">Water</option>
+            </select>
+
+            <label for="sortPokedex">Sort</label>
+            <select name="sortPokedex" id="sortPokedex" class="pokedex__sort">
+              <option value="Default">Default</option>
+              <option value="name-a-z">Name: A-Z</option>
+              <option value="name-z-a">Name: Z-A</option>
+              <option value="lumiose-dex">Dex nr.: Lumiose Pokédex</option>
+              <option value="national-dex">Dex nr.: National Pokédex</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pokedex__grid">
+          <ul class="pokedex__cards"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer></footer>
+
+  <script src="./data/pokedex.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/pokedexEntries.js"></script>
 </body>
 </html>
