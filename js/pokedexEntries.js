@@ -2,9 +2,9 @@ const dexSearchInput = document.querySelector(".searchbar");
 const dexFilter = document.querySelector(".type__filter");
 const dexSortBy = document.querySelector(".pokedex__sort");
 const dexCards = document.querySelector(".pokedex__cards");
+const dexEntries = pokedexStore.getPokedexDetails();
 
 const renderPokedex = () => {
-  const dexEntries = pokedexStore.getPokedexDetails();
   dexCards.textContent = "";
 
   dexEntries.forEach((entry) => {
@@ -32,12 +32,12 @@ const renderPokedex = () => {
     dexTypeTitle.classList.add("type__title");
     dexTypeIcons.classList.add("type__icons");
 
-    entryName.textContent = `${entry.pokemon.name}`;
+    entryName.textContent = entry.pokemon.name;
 
     if (dexSortBy.value !== "lumiose-dex") {
-      entryNr.textContent = "#" + `${entry.pokemon.natdexNr}`;
+      entryNr.textContent = "#" + entry.pokemon.natdexNr;
     } else {
-      entryNr.textContent = "#" + `${entry.pokemon.lumidexNr}`;
+      entryNr.textContent = "#" + entry.pokemon.lumidexNr;
     }
 
     dexTypeTitle.textContent = "Type";
@@ -49,19 +49,25 @@ const renderPokedex = () => {
     dexName.append(entryName);
     dexNr.append(entryNr);
     dexType.append(dexTypeTitle, dexTypeIcons);
+
+
+    dexCard.addEventListener("dblclick", () => {
+      pokedexStore.removeFromPokedex(entry.pokemonId);
+      renderPokedex();
+    })
   })
   
 };
 
 const pokedexSortandFilter = () => {
-  let filteredPokedex = pokedexStore.getPokedexDetails();
-  // CHECK ARRAY
+  let filteredPokedex = [...dexEntries];
+
 
   if (dexFilter.value !== "All") {
-    filteredPokedex = filteredPokedex.filter((entry) => `${entry.pokemon.type}` === dexFilter.value);
+    filteredPokedex = filteredPokedex.filter((entry) => entry.pokemon.type === dexFilter.value);
   }
 
-  // CHECK ARRAY
+
   switch (dexSortBy.value) {
     case "name-a-z":
       filteredPokedex.sort((a, b) => a.name.localeCompare(b.name));

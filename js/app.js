@@ -43,10 +43,13 @@ const renderChecklist = (pokedex) => {
     boxContent.append(boxImage, boxTitle);
     boxTitle.append(boxName, boxNr);
 
-    boxContent.addEventListener("click", () =>{
+    boxContent.addEventListener("click", () => {
       pokedexStore.addToPokedex(pokemon.id);
+      boxImage.classList.remove("box__image");
+      boxImage.classList.add("box__image--active");
       renderPokedex();
     })
+
   });
 }
 
