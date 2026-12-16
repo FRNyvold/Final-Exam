@@ -8,6 +8,7 @@ const checkList = document.querySelector(".checklist__list");
 
 const renderChecklist = (pokedex) => {
   checkList.textContent = "";
+
   const shinyChecklist = shinyCheck.checked;
 
   pokedex.forEach((pokemon) => {
@@ -27,9 +28,12 @@ const renderChecklist = (pokedex) => {
 
     if (shinyChecklist) {
       boxImage.src = pokemon.shinyImgUrl;
+      localStorage.setItem("shiny", shinyCheck.checked);
     } else {
       boxImage.src = pokemon.imgUrl;
+      // localStorage.removeItem("shiny");
     };
+
     boxImage.alt = pokemon.name;
     boxName.textContent = pokemon.name;
 
@@ -53,17 +57,37 @@ const renderChecklist = (pokedex) => {
   });
 }
 
-// checkList.addEventListener("click", function(event) {
-//   if (event.target.tagName === "li" ) {
-//     event.target.classList.toggle("checked");
-//   }
-// });
+
+// const registerPokemon = () => {
+//   const registeredPokemon = [...pokedex];
+//   const boxContent = document.querySelectorAll(".box");
+//   const boxImage = document.querySelectorAll(".box__image")
+
+//   boxContent.addEventListener("click", () => {
+//     pokedexStore.addToPokedex(pokemon.id);
+//     registeredPokemon.push({registered: true});
+//     boxImage.classList.toggle("box__image");
+//     boxImage.classList.toggle("box__image--active");
+
+//     renderPokedex();
+//   })
+//   boxContent.addEventListener("dblclick", () => {
+//     pokedexStore.removeFromPokedex(entry.pokemonId);
+
+//     registeredPokemon.pop({registered: true});
+//     boxImage.classList.toggle("box__image");
+//     boxImage.classList.toggle("box__image--active");
+
+//     renderPokedex();
+//   });
+//   return registeredPokemon;
+// };
 
 // FILTER, DISPLAY, SORT
 
 
 const checklistDisplayAndSort = () => {
-  let displayChecklist = [...pokedex]
+  let displayChecklist = [...pokedex];
 
   // if (displayOpt.value !== "All") {
   //   displayChecklist = displayChecklist.filter((pokemon) => pokemon.registered === true)
@@ -86,10 +110,5 @@ sortBy.addEventListener("change", updateChecklist);
 
 updateChecklist();
 
-// CHECKLIST ADD
-
-// const checkBox = document.querySelectorAll(".box__image")
-
-// checkBox.addEventListener("click", () => {
-//  document.querySelector(".box__image").style.filter = 'none';
-// })
+// const checked = JSON.parse(localStorage.getItem("shiny"));
+//     document.getElementById("shiny").checked = checked;

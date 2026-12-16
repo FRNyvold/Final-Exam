@@ -5,7 +5,7 @@ const dexCards = document.querySelector(".pokedex__cards");
 
 const renderPokedex = () => {
   const dexEntries = pokedexStore.getPokedexDetails();
-  // dexCards.textContent = "";
+  dexCards.textContent = "";
 
   dexEntries.forEach((entry) => {
     const dexEntryItem = document.createElement("li");
