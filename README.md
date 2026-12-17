@@ -1,0 +1,7 @@
+
+
+GitHub Repository:
+
+Netlify Deployment:
+
+This is a student project created for educational purposes and is not an official or affiliated website.

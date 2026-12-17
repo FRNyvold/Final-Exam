@@ -8,13 +8,16 @@
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/navbar.css">
   <link rel="stylesheet" href="./css/pokedex.css">
+  <link rel="stylesheet" href="./css/footer.css">
   <title>LivingDex | Pokedex</title>
 </head>
 
 <body>
    <header class="header">
     <nav class="navbar" aria-label="Main navigation">
-      <span class="navbar__heading">Lumiose Livingdex</span>
+      <a href="index.html" class="navbar__header-link">
+        <span class="navbar__heading" aria-label="Lumiose Livingdex title">Lumiose Livingdex</span>
+      </a>
       <ul class="navbar__menu">
         <li class="navbar__item">
           <a href="index.html" class="navbar__link">Livingdex Checklist</a>
@@ -46,7 +49,7 @@
 
           <div class="action">
             <label for="filter">Filter by type</label>
-            <select name="filter" id="filter" class="type__filter">
+            <select name="filter" id="filter" class="type__filter dex-select">
               <option value="All">All</option>
               <option value="Bug">Bug</option>
               <option value="Dark">Dark</option>
@@ -69,14 +72,20 @@
             </select>
 
             <label for="sortPokedex">Sort</label>
-            <select name="sortPokedex" id="sortPokedex" class="pokedex__sort">
+            <select name="sortPokedex" id="sortPokedex" class="pokedex__sort dex-select">
               <option value="Default">Default</option>
               <option value="name-a-z">Name: A-Z</option>
               <option value="name-z-a">Name: Z-A</option>
               <option value="lumiose-dex">Dex nr.: Lumiose Pokédex</option>
               <option value="national-dex">Dex nr.: National Pokédex</option>
             </select>
+            
+            <div class="action">
+              <span class="button__label">Clear All:</span>
+              <button type="button" class="clear__all">Clear</button>
+            </div>
           </div>
+
         </div>
 
         <div class="pokedex__grid">
@@ -86,9 +95,20 @@
     </div>
   </main>
 
-  <footer></footer>
+  <footer class="footer">
+    <div class="footer__content">
+      <div class="footer__disclaimer">
+        <p>This website is a student project created for educational purposes, and is not affiliated with Nintendo or The Pokémon Company.</p>
+      </div>
+      <div class="footer__copyright">
+        <p>Pokémon and All Respective Names are Trademark & &copy; of Nintendo 1996-2026</p>
+        <p>All images are assets from Pokémon Legends: Z-A, and fall under fair use.</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="./data/pokedex.js"></script>
+  <script src="./data/mapdata.js"></script>
   <script src="./js/store.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/pokedexEntries.js"></script>

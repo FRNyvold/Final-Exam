@@ -8,14 +8,17 @@
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/navbar.css">
   <link rel="stylesheet" href="./css/pokedex.css">
-  <!-- <link rel="stylesheet" href="./css/map.css"> -->
+  <link rel="stylesheet" href="./css/map.css">
+  <link rel="stylesheet" href="./css/footer.css">
   <title>LivingDex | Home</title>
 </head>
 
 <body>
   <header class="header">
     <nav class="navbar" aria-label="Main navigation">
-      <span class="navbar__heading">Lumiose Livingdex</span>
+      <a href="index.html" class="navbar__header-link">
+        <span class="navbar__heading" aria-label="Lumiose Livingdex title">Lumiose Livingdex</span>
+      </a>
       <ul class="navbar__menu">
         <li class="navbar__item">
           <a href="index.html" class="navbar__link">Livingdex Checklist</a>
@@ -34,7 +37,7 @@
   </header>
 
   <main class="main">
-    <!-- MAIN CONTENT -->
+    <!-- Main Content -->
      <div class="main__content">
       <div class="checklist">
         <div class="checklist__heading">
@@ -42,33 +45,25 @@
             <h4 class="title">CHECKLIST</h4>
           </div>
 
+          <!-- Checklist actions -->
           <div class="checklist__actions">
             <div class="action">
-              <label for="display">Display</label>
-              <select name="display" id="display" class="actions__display">
-                <option value="all">All</option>
-                <option value="obtained">Registered only</option>
-                <option value="notObtained">Not in dex</option>
-              </select>
-            </div>
-            
-            <div class="action">
               <form class="actions__shiny">
-                <label for="shiny">Shiny</label>
+                <label for="shiny">Shiny:</label>
                 <input type="checkbox" id="shiny" name="shiny" value="shiny">
               </form>
             </div>
 
             <div class="action">
-              <label for="sortDexnr">Sort</label>
-              <select name="sortDexnr" id="sortDexnr" class="actions__sort">
+              <label for="sortDexnr">Sort:</label>
+              <select name="sortDexnr" id="sortDexnr" class="actions__sort select">
                 <option value="lumidex">Lumiose pokedex</option>
                 <option value="natdex">National pokedex</option>
               </select>
             </div>
           </div>
         </div>
-
+        <!-- Checklist grid -->
         <div class="checklist__grid">
           <ul class="checklist__list"></ul>
         </div>
@@ -76,10 +71,20 @@
      </div>
   </main>
 
-  <footer>
+  <footer class="footer">
+    <div class="footer__content">
+      <div class="footer__disclaimer">
+        <p>This website is a student project created for educational purposes, and is not affiliated with Nintendo or The Pokémon Company.</p>
+      </div>
+      <div class="footer__copyright">
+        <p>Pokémon and All Respective Names are Trademark & &copy; of Nintendo 1996-2026</p>
+        <p>All images are assets from Pokémon Legends: Z-A, and fall under fair use.</p>
+      </div>
+    </div>
   </footer>
 
   <script src="./data/pokedex.js"></script>
+  <script src="./data/mapdata.js"></script>
   <script src="./js/store.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/pokedexEntries.js"></script>

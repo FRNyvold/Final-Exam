@@ -15,10 +15,12 @@ const renderPokedex = () => {
     const entryName = document.createElement("p");
     const dexNr = document.createElement("div");
     const entryNr = document.createElement("p");
-    const dexImage = document.createElement("div");
+    const dexImageCont = document.createElement("div");
+    const dexImage = document.createElement("img");
     const dexType = document.createElement("div");
     const dexTypeTitle = document.createElement("p");
     const dexTypeIcons = document.createElement("div");
+    const clearButton = document.createElement("button");
 
     dexEntryItem.classList.add("pokedex__card");
     dexCard.classList.add("pokedex__card-content");
@@ -27,12 +29,15 @@ const renderPokedex = () => {
     entryName.classList.add("name__text");
     dexNr.classList.add("pokedex__number");
     entryNr.classList.add("number__text");
+    dexImageCont.classList.add("pokedex__image-container");
     dexImage.classList.add("pokedex__image");
     dexType.classList.add("pokedex__type");
     dexTypeTitle.classList.add("type__title");
     dexTypeIcons.classList.add("type__icons");
+    clearButton.classList.add("clear__button");
 
-    entryName.textContent = entry.pokemon.name;
+    clearButton.type = "button";
+    clearButton.setAttribute("aria-label", `Remove ${entry.pokemon.name} from Pokédex.`)
 
     if (dexSortBy.value !== "lumiose-dex") {
       entryNr.textContent = "#" + entry.pokemon.natdexNr;
@@ -40,52 +45,62 @@ const renderPokedex = () => {
       entryNr.textContent = "#" + entry.pokemon.lumidexNr;
     }
 
+    dexImage.src = entry.pokemon.imgUrl;
+    dexImage.alt = entry.pokemon.name;
+
+    entryName.textContent = entry.pokemon.name;
     dexTypeTitle.textContent = "Type";
+    clearButton.textContent = "X";
 
     dexCards.append(dexEntryItem);
-    dexEntryItem.append(dexCard);
-    dexCard.append(dexInfo, dexImage, dexType);
+    dexEntryItem.append(dexCard, clearButton);
+    dexCard.append(dexInfo, dexImageCont, dexType);
+    dexImageCont.append(dexImage);
     dexInfo.append(dexName, dexNr);
     dexName.append(entryName);
     dexNr.append(entryNr);
     dexType.append(dexTypeTitle, dexTypeIcons);
 
-
-    dexCard.addEventListener("dblclick", () => {
+    clearButton.addEventListener("click", () => {
       pokedexStore.removeFromPokedex(entry.pokemonId);
       renderPokedex();
     })
   })
 };
 
+const clearAll = document.querySelector(".clear__all")
+
+clearAll.addEventListener("click", () => {
+  pokedexStore.clearPokedex();
+  renderPokedex();
+});
+
 renderPokedex();
 
 // const pokedexSortandFilter = () => {
-//   let filteredPokedex = [...dexEntries];
-
+//   const dexEntries = pokedexStore.getPokedexDetails();
+//   let filteredPokedex = dexEntries;
 
 //   if (dexFilter.value !== "All") {
 //     filteredPokedex = filteredPokedex.filter((entry) => entry.pokemon.type === dexFilter.value);
 //   }
 
-
 //   switch (dexSortBy.value) {
 //     case "name-a-z":
-//       filteredPokedex.sort((a, b) => a.name.localeCompare(b.name));
+//       filteredPokedex.sort((a, b) => a.pokemon.name.localeCompare(b.name));
 //       break;
 //     case "name-z-a":
-//       filteredPokedex.sort((a, b) => b.entry.pokemon.name.localeCompare(a.entry.pokemon.name));
+//       filteredPokedex.sort((a, b) => b.name.localeCompare(a.name));
 //       break;
 //     case "lumiose-dex":
-//       filteredPokedex.sort((a, b) => a.entry.pokemon.lumidexNr.localeCompare(b.entry.pokemon.lumidexNr))
+//       filteredPokedex.sort((a, b) => a.lumidexNr.localeCompare(b.lumidexNr))
 //       break;
 //     case "national-dex":
-//       filteredPokedex.sort((a, b) => a.entry.pokemon.natdexNr.localeCompare(b.entry.pokemon.natdexNr))
+//       filteredPokedex.sort((a, b) => a.natdexNr.localeCompare(b.natdexNr))
 //       break;
 //     default:
 //       break;
 //   }
-
 //   return filteredPokedex;
 // }
 

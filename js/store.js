@@ -41,6 +41,10 @@ const removeFromPokedex = (pokemonId) => {
   savePokedex(pokedexEntries);
 };
 
+const clearPokedex = () => {
+  savePokedex([]);
+};
+
 const getPokedexDetails = () => {
   return getPokedex()
     .map((entry) => {
@@ -64,6 +68,7 @@ const pokedexStore = {
   savePokedex,
   addToPokedex,
   removeFromPokedex,
+  clearPokedex,
   getPokedexDetails
 }
 

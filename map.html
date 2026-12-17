@@ -8,13 +8,16 @@
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/navbar.css">
   <link rel="stylesheet" href="./css/map.css">
+  <link rel="stylesheet" href="./css/footer.css">
   <title>LivingDex | Map</title>
 </head>
 
 <body>
    <header class="header">
     <nav class="navbar" aria-label="Main navigation">
-      <span class="navbar__heading">Lumiose Livingdex</span>
+      <a href="index.html" class="navbar__header-link">
+        <span class="navbar__heading" aria-label="Lumiose Livingdex title">Lumiose Livingdex</span>
+      </a>
       <ul class="navbar__menu">
         <li class="navbar__item">
           <a href="index.html" class="navbar__link">Livingdex Checklist</a>
@@ -42,7 +45,7 @@
         <div class="map__actions">
           <div class="action">
             <label for="weather">Weather</label>
-            <select name="weather" id="weather" class="map__select">
+            <select name="weather" id="weather" class="map__select select">
               <option value="All">All</option>
               <option value="Sunny">Sunny</option>
               <option value="Rain">Rain</option>
@@ -52,7 +55,7 @@
           <!-- FILTER TIME OF DAY -->
           <div class="action">
             <label for="daytime">Time of Day</label>
-            <select name="daytime" id="daytime" class="map__select">
+            <select name="daytime" id="daytime" class="map__select select">
               <option value="Any">Any</option>
               <option value="Day">Day</option>
               <option value="Night">Night</option>
@@ -63,15 +66,14 @@
         <div class="map__display">
           <div class="map__container">
             <img src="./assets/images/map/Lumiose_City_map.png" alt="lumiose city map" class="map__image">
-            
             <div class="map__areas">
-              
+              <ul class="map__zones"></ul>
             </div>
           </div>
   
           <div class="filter__grid">
             <div class="filter__title">
-              <h4 class="title__text">Filter</h4>
+              <h4 class="map__title-text">Filter</h4>
             </div>
             <ul class="filter__items"></ul>
           </div>
@@ -80,9 +82,20 @@
     </div>
   </main>
 
-  <footer></footer>
+  <footer class="footer">
+    <div class="footer__content">
+      <div class="footer__disclaimer">
+        <p>This website is a student project created for educational purposes, and is not affiliated with Nintendo or The Pokémon Company.</p>
+      </div>
+      <div class="footer__copyright">
+        <p>Pokémon and All Respective Names are Trademark & &copy; of Nintendo 1996-2026</p>
+        <p>All images are assets from Pokémon Legends: Z-A, and fall under fair use.</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="./data/pokedex.js"></script>
+  <script src="./data/mapdata.js"></script>
   <script src="./js/store.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/pokedexEntries.js"></script>

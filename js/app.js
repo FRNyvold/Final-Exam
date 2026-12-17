@@ -3,7 +3,6 @@
 const displayShiny = document.querySelector(".actions__shiny")
 const shinyCheck = document.querySelector("#shiny");
 const sortBy = document.querySelector(".actions__sort");
-const displayOpt = document.querySelector(".actions__display");
 const checkList = document.querySelector(".checklist__list");
 
 const renderChecklist = (pokedex) => {
@@ -31,7 +30,6 @@ const renderChecklist = (pokedex) => {
       localStorage.setItem("shiny", shinyCheck.checked);
     } else {
       boxImage.src = pokemon.imgUrl;
-      // localStorage.removeItem("shiny");
     };
 
     boxImage.alt = pokemon.name;
@@ -50,48 +48,18 @@ const renderChecklist = (pokedex) => {
 
     boxContent.addEventListener("click", () => {
       pokedexStore.addToPokedex(pokemon.id);
-      boxImage.classList.toggle("box__image");
-      boxImage.classList.toggle("box__image--active");
+      
+      const isChecked = boxImage.classList.toggle("box__image--active");
+      localStorage.setItem("checkbox", isChecked ? "active" : "inactive");
+
       renderPokedex();
     })
   });
 }
 
-
-// const registerPokemon = () => {
-//   const registeredPokemon = [...pokedex];
-//   const boxContent = document.querySelectorAll(".box");
-//   const boxImage = document.querySelectorAll(".box__image")
-
-//   boxContent.addEventListener("click", () => {
-//     pokedexStore.addToPokedex(pokemon.id);
-//     registeredPokemon.push({registered: true});
-//     boxImage.classList.toggle("box__image");
-//     boxImage.classList.toggle("box__image--active");
-
-//     renderPokedex();
-//   })
-//   boxContent.addEventListener("dblclick", () => {
-//     pokedexStore.removeFromPokedex(entry.pokemonId);
-
-//     registeredPokemon.pop({registered: true});
-//     boxImage.classList.toggle("box__image");
-//     boxImage.classList.toggle("box__image--active");
-
-//     renderPokedex();
-//   });
-//   return registeredPokemon;
-// };
-
 // FILTER, DISPLAY, SORT
-
-
 const checklistDisplayAndSort = () => {
   let displayChecklist = [...pokedex];
-
-  // if (displayOpt.value !== "All") {
-  //   displayChecklist = displayChecklist.filter((pokemon) => pokemon.registered === true)
-  // } 
 
   if (sortBy.value !== "lumidex") {
     displayChecklist.sort((a, b) => a.natdexNr.localeCompare(b.natdexNr))
@@ -105,10 +73,14 @@ const updateChecklist = () => {
 }
 
 shinyCheck.addEventListener("click", updateChecklist);
-displayOpt.addEventListener("change", updateChecklist);
 sortBy.addEventListener("change", updateChecklist);
 
 updateChecklist();
 
-// const checked = JSON.parse(localStorage.getItem("shiny"));
-//     document.getElementById("shiny").checked = checked;
+const checked = JSON.parse(localStorage.getItem("shiny"));
+document.getElementById("shiny").checked = checked;
+
+const checkbox = JSON.parse(localStorage.getItem("checkbox"));
+if (checkbox === "active") {
+  boxImage.classList.add("box__image--active");
+}

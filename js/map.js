@@ -1,6 +1,7 @@
 const dayFilter = document.querySelector("#daytime");
 const weatherFilter = document.querySelector("#weather");
 const mapFilter = document.querySelector(".filter__items");
+const mapZones = document.querySelector(".map__zones");
 
 const renderFilter = (pokedex) => {
   mapFilter.textContent = "";
@@ -25,10 +26,31 @@ const renderFilter = (pokedex) => {
     li.append(itemImg, itemName);
 
     // li.addEventListener("click", () => {
-
+    //   if (mapData.includes(pokemon.name)) {
+    //     zoneItem.style.display = "block"
+    //   }
     // })
   });
 }
+
+// const renderMapAreas = (mapData) => {
+
+//   mapData.forEach((zone) => {
+//     const zoneItem = document.createElement("li");
+//     const zoneImg = document.createElement("img");
+
+//     zoneItem.classList.add(".zone__item");
+//     zoneItem.style.display = "none";
+//     zoneImg.classList.add(".zone__image");
+
+//     zoneImg.src = zone.imgUrl;
+//     zoneImg.alt = zone.area;
+
+//     mapZones.append(zoneItem);
+//     zoneItem.append(zoneImg);
+//   });
+// }
+// renderMapAreas();
 
 //FILTER SORT
 

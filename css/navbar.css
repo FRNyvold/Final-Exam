@@ -17,6 +17,10 @@
   padding: var(--spacing-md);
 }
 
+.navbar__header-link{
+  color: var(--color-text-secondary);
+}
+
 .navbar__heading{
   font-size: var(--font-size-2xl);
   font-weight: 600;
