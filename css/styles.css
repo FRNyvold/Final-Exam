@@ -157,3 +157,15 @@ body{
   border-radius: var(--radius-sm);
   filter: none;
 }
+
+/* Tablet */
+@media screen and (max-width: 1200px) {
+  .main__content{
+    width: 90vw;
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+
+  .checklist__actions{
+    justify-content: center;
+  }
+}

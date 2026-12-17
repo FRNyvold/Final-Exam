@@ -71,13 +71,15 @@
 .pokedex__cards{
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  columns: 5;
   justify-content: center;
   align-items: center;
   gap: var(--spacing-lg);
 }
 
 .pokedex__card{
+  width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;

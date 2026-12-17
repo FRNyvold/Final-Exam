@@ -21,3 +21,10 @@
   color: var(--color-text-primary);
   text-align: center;
 }
+
+/* Tablet */
+@media screen and (max-width: 1200px) {
+  .footer__disclaimer, .footer__copyright{
+    font-size: var (var(--font-size-xs));
+  }
+}
