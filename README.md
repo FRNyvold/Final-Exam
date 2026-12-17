@@ -1,6 +1,6 @@
+For this project I aimed to create a 
 
-
-GitHub Repository:
+GitHub Repository: https://github.com/FRNyvold/Final-Exam.git
 
 Netlify Deployment:
 

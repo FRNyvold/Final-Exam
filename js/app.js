@@ -30,6 +30,7 @@ const renderChecklist = (pokedex) => {
       localStorage.setItem("shiny", shinyCheck.checked);
     } else {
       boxImage.src = pokemon.imgUrl;
+      localStorage.removeItem("shiny");
     };
 
     boxImage.alt = pokemon.name;
@@ -75,7 +76,7 @@ const updateChecklist = () => {
 shinyCheck.addEventListener("click", updateChecklist);
 sortBy.addEventListener("change", updateChecklist);
 
-updateChecklist();
+updateChecklist(renderChecklist);
 
 const checked = JSON.parse(localStorage.getItem("shiny"));
 document.getElementById("shiny").checked = checked;
